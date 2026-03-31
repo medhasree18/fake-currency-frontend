@@ -1,7 +1,10 @@
 import axios from "axios";
 
 const API = axios.create({
-  baseURL: "https://fake-currency-detector-1.onrender.com"
+  baseURL: "http://localhost:8080",
 });
+
+export const registerUser = (userData) => API.post("/auth/register", userData);
+export const loginUser = (userData) => API.post("/auth/login", userData);
 
 export default API;
